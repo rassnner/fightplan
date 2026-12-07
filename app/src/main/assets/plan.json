@@ -11,8 +11,7 @@
       "fastLossThresholdKg": 0.8,
       "decreaseKcal": 150,
       "decreaseDayTypes": [
-        "NORMAL",
-        "REST"
+        "LIGHT"
       ],
       "increaseKcal": 200,
       "compareWeeks": 2
@@ -21,21 +20,15 @@
   "dayTypes": {
     "DOUBLE": {
       "label": "Doppeltag",
-      "carbsPerKg": 6.6667,
+      "carbsPerKg": 5.9615,
       "proteinPerKg": 2.0513,
-      "fatPerKg": 0.705
+      "fatPerKg": 0.7051
     },
-    "NORMAL": {
-      "label": "Normaltag",
-      "carbsPerKg": 5.1923,
+    "LIGHT": {
+      "label": "Einzel- & Ruhetag",
+      "carbsPerKg": 4.5513,
       "proteinPerKg": 2.0513,
-      "fatPerKg": 0.769
-    },
-    "REST": {
-      "label": "Ruhetag",
-      "carbsPerKg": 3.4615,
-      "proteinPerKg": 2.0513,
-      "fatPerKg": 0.833
+      "fatPerKg": 0.7692
     }
   },
   "days": [
@@ -118,33 +111,6 @@
           "content": "Vereinstraining",
           "note": "fix"
         }
-      ],
-      "meals": [
-        {
-          "id": "mo-1",
-          "time": "06:15",
-          "content": "Banane mit Honig und 500 ml Wasser mit Salz"
-        },
-        {
-          "id": "mo-2",
-          "time": "08:15",
-          "content": "Nach dem Krafttraining: Skyr oder Shake plus 70 g Kohlenhydrate"
-        },
-        {
-          "id": "mo-3",
-          "time": "13:45",
-          "content": "Reis und mageres Fleisch"
-        },
-        {
-          "id": "mo-4",
-          "time": "16:00",
-          "content": "Reiswaffeln mit Honig und Skyr"
-        },
-        {
-          "id": "mo-5",
-          "time": "20:00",
-          "content": "Reis oder Kartoffeln, Huhn oder Thunfisch, wenig Öl"
-        }
       ]
     },
     {
@@ -176,33 +142,11 @@
           "content": "Vereinstraining",
           "note": "fix"
         }
-      ],
-      "meals": [
-        {
-          "id": "di-1",
-          "time": "14:30",
-          "content": "Großes fettarmes Mittagessen"
-        },
-        {
-          "id": "di-2",
-          "time": "16:45",
-          "content": "Reis mit Huhn"
-        },
-        {
-          "id": "di-3",
-          "time": "18:45",
-          "content": "Kleiner Kohlenhydrat-Snack"
-        },
-        {
-          "id": "di-4",
-          "time": "21:15",
-          "content": "Skyr oder Magertopfen mit Honig und Reiswaffeln"
-        }
       ]
     },
     {
       "day": "WEDNESDAY",
-      "type": "NORMAL",
+      "type": "LIGHT",
       "school": {
         "start": "08:00",
         "end": "15:15"
@@ -222,33 +166,6 @@
           "title": "Muay Thai / K1",
           "content": "Vereinstraining",
           "note": "fix, spätestens 21:45–22:00 schlafen"
-        }
-      ],
-      "meals": [
-        {
-          "id": "mi-1",
-          "time": "06:30",
-          "content": "Frühstück"
-        },
-        {
-          "id": "mi-2",
-          "timeLabel": "Pause",
-          "content": "Wrap oder Hüttenkäse"
-        },
-        {
-          "id": "mi-3",
-          "time": "15:45",
-          "content": "Buchweizen oder Kartoffeln mit Huhn"
-        },
-        {
-          "id": "mi-4",
-          "time": "17:15",
-          "content": "Banane oder Reiswaffeln"
-        },
-        {
-          "id": "mi-5",
-          "time": "20:00",
-          "content": "Kartoffeln oder Reis mit magerem Protein plus Eier oder Lachs"
         }
       ]
     },
@@ -337,28 +254,11 @@
           ],
           "footer": "Optional: 2 Sätze Nacken-Isometrie (15–20 s gegen Widerstand halten, alle 4 Richtungen)."
         }
-      ],
-      "meals": [
-        {
-          "id": "do-1",
-          "time": "14:15",
-          "content": "Reis mit Huhn"
-        },
-        {
-          "id": "do-2",
-          "time": "16:40",
-          "content": "Topfen oder Casein mit Reiswaffeln"
-        },
-        {
-          "id": "do-3",
-          "time": "19:30",
-          "content": "Reis oder Kartoffeln mit magerem Fleisch"
-        }
       ]
     },
     {
       "day": "FRIDAY",
-      "type": "NORMAL",
+      "type": "LIGHT",
       "school": {
         "start": "08:00",
         "end": "15:15"
@@ -378,18 +278,6 @@
           "title": "Sparring",
           "content": "Vereins-Sparring",
           "note": "fix"
-        }
-      ],
-      "meals": [
-        {
-          "id": "fr-1",
-          "time": "15:30",
-          "content": "Reis oder Grieß mit Skyr, fettarm und ballaststoffarm"
-        },
-        {
-          "id": "fr-2",
-          "time": "19:15",
-          "content": "Großes Abendessen"
         }
       ]
     },
@@ -418,33 +306,11 @@
             "5 min Cool-down."
           ]
         }
-      ],
-      "meals": [
-        {
-          "id": "sa-1",
-          "time": "08:00",
-          "content": "Grießbrei oder Hafer mit Protein"
-        },
-        {
-          "id": "sa-2",
-          "time": "11:15",
-          "content": "Reis oder Kartoffeln mit Huhn oder Fisch"
-        },
-        {
-          "id": "sa-3",
-          "time": "15:30",
-          "content": "Shake oder Skyr mit Banane"
-        },
-        {
-          "id": "sa-4",
-          "time": "19:00",
-          "content": "Reichhaltiges, fettarmes Abendessen"
-        }
       ]
     },
     {
       "day": "SUNDAY",
-      "type": "REST",
+      "type": "LIGHT",
       "sessions": [
         {
           "id": "so-ruhe",
@@ -452,13 +318,6 @@
           "title": "Ruhetag",
           "content": "Komplette Pause; optional 20–30 min spazieren + 10 min Mobility",
           "training": false
-        }
-      ],
-      "meals": [
-        {
-          "id": "so-1",
-          "timeLabel": "ganztags",
-          "content": "Sättigung durch Kartoffeln, Buchweizen, Magertopfen, Hüttenkäse; ganze Eier oder Lachs als Fettquelle"
         }
       ]
     }

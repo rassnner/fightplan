@@ -14,7 +14,6 @@ data class BackupData(
     val weights: List<WeightEntity>,
     val waist: List<WaistEntity>,
     val checkIns: List<CheckInEntity>,
-    val mealChecks: List<MealCheckEntity>,
 ) {
     companion object {
         const val FORMAT = "fightplan-backup"

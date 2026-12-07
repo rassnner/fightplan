@@ -40,9 +40,9 @@ import java.time.format.DateTimeFormatter
 private data class WidgetState(
     val dayLabel: String,
     val typeLabel: String,
+    val kcal: String,
     val macros: String,
     val nextSession: String,
-    val nextMeal: String,
 )
 
 class TodayWidget : GlanceAppWidget() {
@@ -63,22 +63,23 @@ class TodayWidget : GlanceAppWidget() {
         return WidgetState(
             dayLabel = Format.dayLong(today.dayOfWeek),
             typeLabel = t.type.label,
-            macros = "${m.kcal} kcal · E ${m.proteinG} · KH ${m.carbsG} · F ${m.fatG} g",
+            kcal = "${m.kcal} kcal",
+            macros = "Eiweiß ${m.proteinG} g · KH ${m.carbsG} g · Fett ${m.fatG} g",
             nextSession = Agenda.nextSession(c.plan, now)?.describe(today) ?: "–",
-            nextMeal = Agenda.nextMeal(c.plan, now)?.let { it.describe(today) + ": " + it.detail } ?: "–",
         )
     }
 
     private fun Upcoming.describe(today: LocalDate): String {
         val time = at.format(DateTimeFormatter.ofPattern("HH:mm"))
         val prefix = if (at.toLocalDate() == today) "" else Format.dayShort(at.dayOfWeek) + " "
-        return if (title == "Essen") "$prefix$time" else "$prefix$time $title"
+        return "$prefix$time $title"
     }
 
     @Composable
     private fun Content(s: WidgetState) {
         val title = TextStyle(color = GlanceTheme.colors.onSurface, fontWeight = FontWeight.Bold, fontSize = 16.sp)
         val label = TextStyle(color = GlanceTheme.colors.primary, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+        val kcalStyle = TextStyle(color = GlanceTheme.colors.primary, fontWeight = FontWeight.Bold, fontSize = 22.sp)
         val body = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 13.sp)
         Column(
             modifier = GlanceModifier
@@ -92,16 +93,12 @@ class TodayWidget : GlanceAppWidget() {
                 Text("${s.dayLabel} · ${s.typeLabel}", style = title)
             }
             Spacer(GlanceModifier.height(4.dp))
+            Text(s.kcal, style = kcalStyle)
             Text(s.macros, style = body, maxLines = 1)
             Spacer(GlanceModifier.height(6.dp))
             Row {
-                Text("Termin", style = label, modifier = GlanceModifier.width(56.dp))
-                Text(s.nextSession, style = body, maxLines = 1)
-            }
-            Spacer(GlanceModifier.height(2.dp))
-            Row {
-                Text("Essen", style = label, modifier = GlanceModifier.width(56.dp))
-                Text(s.nextMeal, style = body, maxLines = 2)
+                Text("Nächstes", style = label, modifier = GlanceModifier.width(64.dp))
+                Text(s.nextSession, style = body, maxLines = 2)
             }
         }
     }

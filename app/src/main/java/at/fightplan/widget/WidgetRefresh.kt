@@ -15,7 +15,7 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 
 /**
- * Stille Aktualisierung des Widgets zu jeder Termin- und Essenszeit und um 00:05.
+ * Stille Aktualisierung des Widgets zu Beginn und Ende jedes Termins und um 00:05.
  * Nutzt einen ungenauen RTC-Timer: keine Benachrichtigung, keine Berechtigung, weckt das Gerät nicht.
  */
 object WidgetRefresh {

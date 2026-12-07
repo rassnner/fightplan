@@ -11,7 +11,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -24,9 +23,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import at.fightplan.domain.Format
+import at.fightplan.domain.Plan
 import at.fightplan.domain.Suggestion
 import java.time.DayOfWeek
 
@@ -57,7 +56,7 @@ fun TodayScreen(s: AppState, vm: MainViewModel) {
             )
         }
 
-        s.pendingSuggestion?.let { SuggestionCard(it, vm) }
+        s.pendingSuggestion?.let { SuggestionCard(it, s.plan, vm) }
 
         if (s.today.dayOfWeek == DayOfWeek.SUNDAY && s.checkIns.none { it.epochDay == s.today.toEpochDay() }) {
             SectionCard(container = MaterialTheme.colorScheme.secondaryContainer) {
@@ -68,10 +67,10 @@ fun TodayScreen(s: AppState, vm: MainViewModel) {
 
         SectionCard {
             Text("Termine", style = MaterialTheme.typography.titleMedium)
-            day.school?.let { TimeLine("${it.start}–${it.end}", "Schule", null) }
-            day.sessions.sortedBy { it.start ?: "" }.forEach {
-                TimeLine(it.timeText, it.title, it.content + (it.note?.let { n -> " · $n" } ?: ""))
-            }
+            val school = day.school
+            val entries = day.sessions.map { Triple(it.start ?: "", it.timeText, it.title to it.content + (it.note?.let { n -> " · $n" } ?: "")) } +
+                listOfNotNull(school?.let { Triple(it.start, "${it.start}–${it.end}", "Schule" to null) })
+            entries.sortedBy { it.first }.forEach { (_, time, t) -> TimeLine(time, t.first, t.second) }
         }
 
         day.sessions.filter { it.hasDetails }.forEach { session ->
@@ -83,23 +82,6 @@ fun TodayScreen(s: AppState, vm: MainViewModel) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 SessionDetails(session)
-            }
-        }
-
-        SectionCard {
-            Text("Essensfenster", style = MaterialTheme.typography.titleMedium)
-            day.meals.forEach { meal ->
-                val checked = meal.id in s.checkedMeals
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Checkbox(checked = checked, onCheckedChange = { vm.toggleMeal(meal.id, it) })
-                    Text(meal.timeText, style = MaterialTheme.typography.labelLarge, modifier = Modifier.width(64.dp))
-                    Text(
-                        meal.content,
-                        style = MaterialTheme.typography.bodyMedium,
-                        textDecoration = if (checked) TextDecoration.LineThrough else null,
-                        color = if (checked) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
-                    )
-                }
             }
         }
     }
@@ -148,11 +130,12 @@ private fun WeightInputCard(s: AppState, vm: MainViewModel) {
 }
 
 @Composable
-fun SuggestionCard(sg: Suggestion, vm: MainViewModel) {
+fun SuggestionCard(sg: Suggestion, plan: Plan, vm: MainViewModel) {
     val (title, text) = when (sg) {
         is Suggestion.Decrease -> "Abnahme zu langsam" to
-            "Ø ${Format.num(sg.lossPerWeek, 2)} kg/Woche (Ziel 0,4–0,6). Vorschlag: an Normal- und Ruhetagen " +
-            "${sg.kcal} kcal weniger, über Kohlenhydrate."
+            "Ø ${Format.num(sg.lossPerWeek, 2)} kg/Woche (Ziel 0,4–0,6). Vorschlag: ${sg.kcal} kcal weniger " +
+            "(über Kohlenhydrate) beim Tagestyp " +
+            sg.dayTypes.joinToString(" und ") { "„${plan.dayTypes[it]?.label ?: it}“" } + "."
         is Suggestion.Increase -> "Abnahme zu schnell" to
             "Ø ${Format.num(sg.lossPerWeek, 2)} kg/Woche. Vorschlag: an allen Tagen ${sg.kcal} kcal mehr."
         is Suggestion.GoalReached -> "Zielgewicht erreicht, Erhaltungskalorien" to

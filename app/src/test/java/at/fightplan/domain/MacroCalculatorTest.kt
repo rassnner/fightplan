@@ -10,41 +10,34 @@ class MacroCalculatorTest {
     @Test
     fun doubleDayAt78kg() {
         val m = MacroCalculator.forDay(78.0, plan.dayTypes.getValue("DOUBLE"))
-        assertEquals(520, m.carbsG)
         assertEquals(160, m.proteinG)
+        assertEquals(465, m.carbsG)
         assertEquals(55, m.fatG)
-        assertEquals(3215, m.kcal)
+        assertEquals(2995, m.kcal) // 4·160 + 4·465 + 9·55
     }
 
     @Test
-    fun normalDayAt78kg() {
-        val m = MacroCalculator.forDay(78.0, plan.dayTypes.getValue("NORMAL"))
-        assertEquals(405, m.carbsG)
+    fun lightDayAt78kg() {
+        val m = MacroCalculator.forDay(78.0, plan.dayTypes.getValue("LIGHT"))
         assertEquals(160, m.proteinG)
+        assertEquals(355, m.carbsG)
         assertEquals(60, m.fatG)
-        assertEquals(2800, m.kcal)
-    }
-
-    @Test
-    fun restDayAt78kg() {
-        val m = MacroCalculator.forDay(78.0, plan.dayTypes.getValue("REST"))
-        assertEquals(270, m.carbsG)
-        assertEquals(160, m.proteinG)
-        assertEquals(65, m.fatG)
-        assertEquals(2305, m.kcal)
+        assertEquals(2600, m.kcal)
     }
 
     @Test
     fun macrosScaleWithWeight() {
         val m = MacroCalculator.forDay(74.0, plan.dayTypes.getValue("DOUBLE"))
         assertEquals(152, m.proteinG) // 2,0513 × 74
-        assertEquals(493, m.carbsG)   // 6,6667 × 74
+        assertEquals(441, m.carbsG)   // 5,9615 × 74
     }
 
     @Test
-    fun weeklyAverage() {
-        // 4 Doppeltage, 2 Normaltage, 1 Ruhetag
-        assertEquals((4 * 3215 + 2 * 2800 + 2305) / 7.0, MacroCalculator.weeklyAverageKcal(plan, 78.0), 1.0)
+    fun weeklyAverageAbout2830() {
+        // 4 Doppeltage, 3 Einzel-/Ruhetage
+        val avg = MacroCalculator.weeklyAverageKcal(plan, 78.0)
+        assertEquals((4 * 2995 + 3 * 2600) / 7.0, avg, 1.0)
+        assertEquals(2830.0, avg, 10.0)
     }
 
     @Test
@@ -55,13 +48,13 @@ class MacroCalculatorTest {
 
     @Test
     fun offsetGoesThroughCarbs() {
-        val type = plan.dayTypes.getValue("NORMAL")
+        val type = plan.dayTypes.getValue("LIGHT")
         val base = MacroCalculator.forDay(78.0, type)
         val minus = MacroCalculator.forDay(78.0, type, -150)
         assertEquals(base.kcal - 150, minus.kcal)
         assertEquals(base.proteinG, minus.proteinG)
         assertEquals(base.fatG, minus.fatG)
-        assertEquals(405 - 37.5, minus.carbsG.toDouble(), 0.6)
+        assertEquals(355 - 37.5, minus.carbsG.toDouble(), 0.6)
     }
 
     @Test
@@ -75,14 +68,15 @@ class MacroCalculatorTest {
         listOf(DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.THURSDAY, DayOfWeek.SATURDAY).forEach {
             assertEquals("DOUBLE", plan.day(it).type)
         }
-        listOf(DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY).forEach { assertEquals("NORMAL", plan.day(it).type) }
-        assertEquals("REST", plan.day(DayOfWeek.SUNDAY).type)
+        listOf(DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY, DayOfWeek.SUNDAY).forEach { assertEquals("LIGHT", plan.day(it).type) }
     }
 
     @Test
     fun dayTypeFollowsTrainingCount() {
-        // Doppeltag = 2 Einheiten, Normaltag = 1, Ruhetag = 0
-        val expected = mapOf(2 to "DOUBLE", 1 to "NORMAL", 0 to "REST")
-        plan.days.forEach { d -> assertEquals(d.day, expected[d.sessions.count { it.training }], d.type) }
+        // Doppeltag = 2 Einheiten, sonst Einzel- & Ruhetag
+        plan.days.forEach { d ->
+            val expected = if (d.sessions.count { it.training } >= 2) "DOUBLE" else "LIGHT"
+            assertEquals(d.day, expected, d.type)
+        }
     }
 }

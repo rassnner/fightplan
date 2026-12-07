@@ -6,7 +6,6 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import at.fightplan.container
 import at.fightplan.data.CheckInEntity
-import at.fightplan.data.MealCheckEntity
 import at.fightplan.data.WaistEntity
 import at.fightplan.data.WeightEntity
 import kotlinx.coroutines.runBlocking
@@ -30,9 +29,8 @@ class BackupRoundTripTest {
         dao.upsertWeight(WeightEntity(20501, 77.85))
         dao.upsertWaist(WaistEntity(20500, 82.0))
         dao.upsertCheckIn(CheckInEntity(20503, 7.5, 2, false, true, true, 48.0))
-        dao.insertMealCheck(MealCheckEntity(20500, "mo-1"))
         c.settings.update {
-            it.copy(goalWeightKg = 73.5, kcalOffsets = mapOf("NORMAL" to -150), maintenanceApplied = true)
+            it.copy(goalWeightKg = 73.5, kcalOffsets = mapOf("LIGHT" to -150), maintenanceApplied = true)
         }
         val before = c.backup.snapshot()
 
@@ -41,7 +39,7 @@ class BackupRoundTripTest {
         assertTrue(file.readText().contains("fightplan-backup"))
 
         // Alles löschen bzw. verändern
-        dao.replaceAll(emptyList(), emptyList(), emptyList(), emptyList())
+        dao.replaceAll(emptyList(), emptyList(), emptyList())
         c.settings.replace(at.fightplan.domain.AppSettings())
         assertEquals(0, dao.allWeights().size)
 

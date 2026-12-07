@@ -12,6 +12,8 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.Transaction
 import androidx.room.Upsert
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import at.fightplan.domain.CheckInData
 import at.fightplan.domain.WeightPoint
 import kotlinx.coroutines.flow.Flow
@@ -41,10 +43,6 @@ data class CheckInEntity(
 ) {
     fun toData() = CheckInData(sleepHours, mood, libidoNormal, infection, strengthOk, jumpCm)
 }
-
-@Serializable
-@Entity(tableName = "meal_checks", primaryKeys = ["epochDay", "mealId"])
-data class MealCheckEntity(val epochDay: Long, val mealId: String)
 
 @Dao
 abstract class FightDao {
@@ -81,27 +79,13 @@ abstract class FightDao {
     @Upsert
     abstract suspend fun upsertCheckIn(c: CheckInEntity)
 
-    @Query("SELECT mealId FROM meal_checks WHERE epochDay = :epochDay")
-    abstract fun mealChecks(epochDay: Long): Flow<List<String>>
-
-    @Query("SELECT * FROM meal_checks ORDER BY epochDay, mealId")
-    abstract suspend fun allMealChecks(): List<MealCheckEntity>
-
-    @Insert(onConflict = OnConflictStrategy.IGNORE)
-    abstract suspend fun insertMealCheck(m: MealCheckEntity)
-
-    @Query("DELETE FROM meal_checks WHERE epochDay = :epochDay AND mealId = :mealId")
-    abstract suspend fun deleteMealCheck(epochDay: Long, mealId: String)
-
     @Query("DELETE FROM weights") abstract suspend fun clearWeights()
     @Query("DELETE FROM waist") abstract suspend fun clearWaist()
     @Query("DELETE FROM checkins") abstract suspend fun clearCheckIns()
-    @Query("DELETE FROM meal_checks") abstract suspend fun clearMealChecks()
 
     @Insert abstract suspend fun insertWeights(items: List<WeightEntity>)
     @Insert abstract suspend fun insertWaist(items: List<WaistEntity>)
     @Insert abstract suspend fun insertCheckIns(items: List<CheckInEntity>)
-    @Insert abstract suspend fun insertMealChecks(items: List<MealCheckEntity>)
 
     /** Ersetzt alle Daten atomar (für den Import). */
     @Transaction
@@ -109,23 +93,31 @@ abstract class FightDao {
         weights: List<WeightEntity>,
         waist: List<WaistEntity>,
         checkIns: List<CheckInEntity>,
-        mealChecks: List<MealCheckEntity>,
     ) {
-        clearWeights(); clearWaist(); clearCheckIns(); clearMealChecks()
-        insertWeights(weights); insertWaist(waist); insertCheckIns(checkIns); insertMealChecks(mealChecks)
+        clearWeights(); clearWaist(); clearCheckIns()
+        insertWeights(weights); insertWaist(waist); insertCheckIns(checkIns)
     }
 }
 
 @Database(
-    entities = [WeightEntity::class, WaistEntity::class, CheckInEntity::class, MealCheckEntity::class],
-    version = 1,
+    entities = [WeightEntity::class, WaistEntity::class, CheckInEntity::class],
+    version = 2,
     exportSchema = true,
 )
 abstract class FightDatabase : RoomDatabase() {
     abstract fun dao(): FightDao
 
     companion object {
+        /** Version 2: Essens-Häkchen entfernt. Gewichte, Taille und Check-ins bleiben erhalten. */
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("DROP TABLE IF EXISTS meal_checks")
+            }
+        }
+
         fun create(context: Context): FightDatabase =
-            Room.databaseBuilder(context, FightDatabase::class.java, "fightplan.db").build()
+            Room.databaseBuilder(context, FightDatabase::class.java, "fightplan.db")
+                .addMigrations(MIGRATION_1_2)
+                .build()
     }
 }

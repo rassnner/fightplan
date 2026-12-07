@@ -75,9 +75,9 @@ class WeightStatsTest {
         val plan = TestPlan.plan
         val pts = linear(7, 78.0, 0.0)
         val t = DayTargetCalculator.targets(plan, AppSettings(), pts, start.plusDays(6)) // Sonntag
-        assertEquals("REST", t.typeKey)
-        assertEquals(2305, t.macros.kcal)
-        val withOffset = DayTargetCalculator.targets(plan, AppSettings(kcalOffsets = mapOf("REST" to -150)), pts, start.plusDays(6))
-        assertEquals(2155, withOffset.macros.kcal)
+        assertEquals("LIGHT", t.typeKey)
+        assertEquals(2600, t.macros.kcal)
+        val withOffset = DayTargetCalculator.targets(plan, AppSettings(kcalOffsets = mapOf("LIGHT" to -150)), pts, start.plusDays(6))
+        assertEquals(2450, withOffset.macros.kcal)
     }
 }

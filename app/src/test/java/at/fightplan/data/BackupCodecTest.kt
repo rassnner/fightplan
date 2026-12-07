@@ -10,7 +10,7 @@ class BackupCodecTest {
         settings = AppSettings(
             startWeightKg = 78.0,
             goalWeightKg = 74.0,
-            kcalOffsets = mapOf("NORMAL" to -150, "REST" to -150),
+            kcalOffsets = mapOf("LIGHT" to -150),
             lastAdjustmentDecisionEpochDay = 20500,
             maintenanceApplied = false,
         ),
@@ -20,7 +20,6 @@ class BackupCodecTest {
             CheckInEntity(20503, 7.5, 3, true, false, true, null),
             CheckInEntity(20510, 8.25, 4, false, true, false, 52.5),
         ),
-        mealChecks = listOf(MealCheckEntity(20500, "mo-1"), MealCheckEntity(20500, "mo-2")),
     )
 
     @Test
@@ -34,7 +33,7 @@ class BackupCodecTest {
     @Test
     fun emptyBackup() {
         val empty = BackupData(exportedAt = "x", settings = AppSettings(), weights = emptyList(), waist = emptyList(),
-            checkIns = emptyList(), mealChecks = emptyList())
+            checkIns = emptyList())
         assertEquals(empty, BackupCodec.decode(BackupCodec.encode(empty)))
     }
 
@@ -43,6 +42,15 @@ class BackupCodecTest {
         val old = BackupCodec.encode(sample).replace(
             "\"kcalOffsets\"",
             "\"alarmTimeOverrides\": {\"checkin\": \"19:00\"},\n        \"disabledAlarms\": [\"x\"],\n        \"kcalOffsets\"",
+        )
+        assertEquals(sample, BackupCodec.decode(old))
+    }
+
+    @Test
+    fun oldBackupWithMealChecksStillImports() {
+        val old = BackupCodec.encode(sample).replace(
+            "\"checkIns\"",
+            "\"mealChecks\": [{\"epochDay\": 20500, \"mealId\": \"mo-1\"}],\n    \"checkIns\"",
         )
         assertEquals(sample, BackupCodec.decode(old))
     }

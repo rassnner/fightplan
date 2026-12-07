@@ -47,7 +47,7 @@ fun SettingsScreen(s: AppState, vm: MainViewModel) {
 
         SectionCard {
             Text("Makro-Anpassungen", style = MaterialTheme.typography.titleMedium)
-            if (s.settings.kcalOffsets.values.all { it == 0 }) {
+            if (s.plan.dayTypes.keys.all { (s.settings.kcalOffsets[it] ?: 0) == 0 }) {
                 Text("Keine – es gelten die Faktoren aus dem Plan.")
             } else {
                 s.plan.dayTypes.forEach { (key, type) ->
@@ -66,7 +66,7 @@ fun SettingsScreen(s: AppState, vm: MainViewModel) {
 
         SectionCard {
             Text("Daten", style = MaterialTheme.typography.titleMedium)
-            Text("Sicherung als JSON (Gewicht, Taille, Check-ins, Häkchen, Einstellungen).")
+            Text("Sicherung als JSON (Gewicht, Taille, Check-ins, Einstellungen).")
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = { exportLauncher.launch("fightplan-${LocalDate.now()}.json") }) { Text("Export") }
                 OutlinedButton(onClick = { importConfirm = true }) { Text("Import") }

@@ -78,7 +78,7 @@ fun WeightScreen(s: AppState, vm: MainViewModel) {
             )
         }
 
-        s.pendingSuggestion?.let { SuggestionCard(it, vm) }
+        s.pendingSuggestion?.let { SuggestionCard(it, s.plan, vm) }
 
         AddEntryCard(
             title = "Gewicht nachtragen",

@@ -7,7 +7,7 @@ import java.time.LocalTime
 import java.time.format.TextStyle
 import java.util.Locale
 
-/** Ein Termin oder Essen mit konkretem Datum, z. B. für Widget und Heute-Ansicht. */
+/** Ein Termin mit konkretem Datum, z. B. für das Widget. */
 data class Upcoming(val at: LocalDateTime, val title: String, val detail: String)
 
 object Agenda {
@@ -16,16 +16,8 @@ object Agenda {
             s.startTime?.let { Upcoming(LocalDateTime.of(date, it), s.title, s.content) }
         }
 
-    private fun mealsOn(plan: Plan, date: LocalDate): List<Upcoming> =
-        plan.day(date.dayOfWeek).meals.mapNotNull { m ->
-            m.localTime?.let { Upcoming(LocalDateTime.of(date, it), "Essen", m.content) }
-        }
-
     /** Nächster Termin (Training/Verein), der noch nicht begonnen hat, max. 7 Tage voraus. */
     fun nextSession(plan: Plan, now: LocalDateTime): Upcoming? = nextOf(now) { sessionsOn(plan, it) }
-
-    /** Nächstes Essensfenster mit Uhrzeit, max. 7 Tage voraus. */
-    fun nextMeal(plan: Plan, now: LocalDateTime): Upcoming? = nextOf(now) { mealsOn(plan, it) }
 
     private fun nextOf(now: LocalDateTime, items: (LocalDate) -> List<Upcoming>): Upcoming? {
         for (i in 0..7) {
@@ -36,8 +28,8 @@ object Agenda {
     }
 
     /**
-     * Nächster Zeitpunkt, an dem das Widget aktualisiert werden soll: jede Termin- (Beginn/Ende) und
-     * Essenszeit sowie täglich 00:05.
+     * Nächster Zeitpunkt, an dem das Widget aktualisiert werden soll: Beginn und Ende jedes Termins
+     * sowie täglich 00:05.
      */
     fun nextWidgetUpdate(plan: Plan, now: LocalDateTime): LocalDateTime {
         val candidates = mutableListOf<LocalDateTime>()
@@ -48,7 +40,6 @@ object Agenda {
                 s.startTime?.let { candidates += LocalDateTime.of(date, it) }
                 s.endTime?.let { candidates += LocalDateTime.of(date, it) }
             }
-            day.meals.forEach { m -> m.localTime?.let { candidates += LocalDateTime.of(date, it) } }
             candidates += LocalDateTime.of(date, LocalTime.of(0, 5))
         }
         return candidates.filter { it.isAfter(now) }.min()

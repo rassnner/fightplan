@@ -59,7 +59,6 @@ class BackupManager(
         weights = dao.allWeights(),
         waist = dao.allWaist(),
         checkIns = dao.allCheckIns(),
-        mealChecks = dao.allMealChecks(),
     )
 
     suspend fun export(uri: Uri) = withContext(Dispatchers.IO) {
@@ -72,7 +71,7 @@ class BackupManager(
         val text = context.contentResolver.openInputStream(uri)?.use { it.readBytes().decodeToString() }
             ?: error("Datei konnte nicht gelesen werden")
         val data = BackupCodec.decode(text)
-        dao.replaceAll(data.weights, data.waist, data.checkIns, data.mealChecks)
+        dao.replaceAll(data.weights, data.waist, data.checkIns)
         settings.replace(data.settings)
         data
     }

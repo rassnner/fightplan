@@ -58,6 +58,13 @@ class PlanJsonTest {
     }
 
     @Test
+    fun noMealsInPlan() {
+        val text = listOf(java.io.File("src/main/assets/plan.json"), java.io.File("app/src/main/assets/plan.json"))
+            .first { it.exists() }.readText()
+        assertFalse(text.contains("\"meals\""))
+    }
+
+    @Test
     fun guidelines() {
         assertEquals(5, plan.guidelines.size)
         assertTrue(plan.guidelines.any { it.title.startsWith("Deload") })

@@ -23,7 +23,7 @@ class AdjustmentRuleTest {
         assertTrue(s is Suggestion.Decrease)
         s as Suggestion.Decrease
         assertEquals(150, s.kcal)
-        assertEquals(listOf("NORMAL", "REST"), s.dayTypes)
+        assertEquals(listOf("LIGHT"), s.dayTypes)
         assertEquals(0.2, s.lossPerWeek, 1e-9)
     }
 
@@ -61,15 +61,15 @@ class AdjustmentRuleTest {
 
     @Test
     fun applyDecrease() {
-        val s = Suggestion.Decrease(0.1, 150, listOf("NORMAL", "REST"))
-        val r = AdjustmentRule.apply(s, mapOf("REST" to -150), plan.dayTypes.keys)
-        assertEquals(mapOf("REST" to -300, "NORMAL" to -150), r)
+        val s = Suggestion.Decrease(0.1, 150, listOf("LIGHT"))
+        val r = AdjustmentRule.apply(s, mapOf("LIGHT" to -150), plan.dayTypes.keys)
+        assertEquals(mapOf("LIGHT" to -300), r)
     }
 
     @Test
     fun applyIncreaseAndGoal() {
-        val r = AdjustmentRule.apply(Suggestion.Increase(1.0, 200), mapOf("NORMAL" to -150), plan.dayTypes.keys)
-        assertEquals(mapOf("DOUBLE" to 200, "NORMAL" to 50, "REST" to 200), r)
+        val r = AdjustmentRule.apply(Suggestion.Increase(1.0, 200), mapOf("LIGHT" to -150), plan.dayTypes.keys)
+        assertEquals(mapOf("DOUBLE" to 200, "LIGHT" to 50), r)
         val g = AdjustmentRule.apply(Suggestion.GoalReached(74.0, 350), emptyMap(), plan.dayTypes.keys)
         assertTrue(g.values.all { it == 350 })
     }

@@ -31,7 +31,6 @@ private val ColDay = 76.dp
 private val ColTime = 96.dp
 private val ColUnit = 120.dp
 private val ColContent = 240.dp
-private val ColMeals = 260.dp
 
 private data class WeekRow(val time: String, val unit: String, val content: String, val muted: Boolean, val session: Session? = null)
 
@@ -54,7 +53,7 @@ fun WeekScreen(s: AppState) {
         ) {
             Row(Modifier.background(MaterialTheme.colorScheme.secondaryContainer)) {
                 Header("Tag", ColDay); Header("Uhrzeit", ColTime); Header("Einheit", ColUnit)
-                Header("Inhalt", ColContent); Header("Essen", ColMeals)
+                Header("Inhalt", ColContent)
             }
             DayOfWeek.entries.forEach { dow ->
                 val day = s.plan.day(dow)
@@ -78,11 +77,6 @@ fun WeekScreen(s: AppState) {
                                 Cell(r.unit, ColUnit, color, bold = !r.muted)
                                 Cell(r.content + if (clickable) "  ›" else "", ColContent, color)
                             }
-                        }
-                    }
-                    Column(Modifier.width(ColMeals).padding(4.dp)) {
-                        day.meals.forEach { m ->
-                            Text("${m.timeText}  ${m.content}", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(bottom = 2.dp))
                         }
                     }
                 }

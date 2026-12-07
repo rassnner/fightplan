@@ -38,7 +38,7 @@ data class Plan(
         defaults.rules.decreaseDayTypes.forEach {
             require(dayTypes.containsKey(it)) { "Tagestyp $it in rules.decreaseDayTypes fehlt" }
         }
-        val ids = days.flatMap { d -> d.sessions.map { it.id } + d.meals.map { it.id } }
+        val ids = days.flatMap { d -> d.sessions.map { it.id } }
         require(ids.size == ids.toSet().size) { "IDs in plan.json müssen eindeutig sein" }
     }
 }
@@ -58,7 +58,7 @@ data class AdjustmentConfig(
     val slowLossThresholdKg: Double = 0.3,
     val fastLossThresholdKg: Double = 0.8,
     val decreaseKcal: Int = 150,
-    val decreaseDayTypes: List<String> = listOf("NORMAL", "REST"),
+    val decreaseDayTypes: List<String> = listOf("LIGHT"),
     val increaseKcal: Int = 200,
     val compareWeeks: Int = 2,
 )
@@ -77,7 +77,6 @@ data class DayPlan(
     val type: String,
     val school: TimeRange? = null,
     val sessions: List<Session> = emptyList(),
-    val meals: List<Meal> = emptyList(),
 ) {
     val dayOfWeek: DayOfWeek get() = DayOfWeek.valueOf(day)
 }
@@ -129,14 +128,3 @@ data class Exercise(
 
 @Serializable
 data class Guideline(val title: String, val text: String)
-
-@Serializable
-data class Meal(
-    val id: String,
-    val time: String? = null,
-    val timeLabel: String? = null,
-    val content: String,
-) {
-    val localTime: LocalTime? get() = time?.let(LocalTime::parse)
-    val timeText: String get() = time ?: timeLabel ?: "–"
-}

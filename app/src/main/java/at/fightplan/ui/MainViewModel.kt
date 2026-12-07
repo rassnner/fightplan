@@ -6,7 +6,6 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import at.fightplan.container
 import at.fightplan.data.CheckInEntity
-import at.fightplan.data.MealCheckEntity
 import at.fightplan.data.WaistEntity
 import at.fightplan.data.WeightEntity
 import at.fightplan.domain.AdjustmentRule
@@ -18,15 +17,12 @@ import at.fightplan.domain.Suggestion
 import at.fightplan.domain.WeightPoint
 import at.fightplan.domain.WeightStats
 import at.fightplan.widget.TodayWidget
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -38,7 +34,6 @@ data class AppState(
     val weights: List<WeightPoint>,
     val waist: List<WaistEntity>,
     val checkIns: List<CheckInEntity>,
-    val checkedMeals: Set<String>,
 ) {
     val targets: DayTargets = DayTargetCalculator.targets(plan, settings, weights, today)
     val todayWeight: Double? = weights.firstOrNull { it.date == today }?.kg
@@ -58,7 +53,6 @@ data class AppState(
         }
 }
 
-@OptIn(ExperimentalCoroutinesApi::class)
 class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val c = app.container
     private val dao = c.db.dao()
@@ -74,9 +68,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         dao.waist(),
         dao.checkIns(),
     ) { day, settings, weights, waist, checkIns ->
-        AppState(day, c.plan, settings, weights.map { it.toPoint() }, waist, checkIns, emptySet())
-    }.flatMapLatest { base ->
-        dao.mealChecks(base.today.toEpochDay()).map { checks -> base.copy(checkedMeals = checks.toSet()) }
+        AppState(day, c.plan, settings, weights.map { it.toPoint() }, waist, checkIns)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     val plan: Plan get() = c.plan
@@ -102,11 +94,6 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun deleteWaist(epochDay: Long) = launchAndRefresh { dao.deleteWaist(epochDay) }
-
-    fun toggleMeal(mealId: String, checked: Boolean) = viewModelScope.launch {
-        val day = today.value.toEpochDay()
-        if (checked) dao.insertMealCheck(MealCheckEntity(day, mealId)) else dao.deleteMealCheck(day, mealId)
-    }
 
     fun saveCheckIn(entity: CheckInEntity) = viewModelScope.launch { dao.upsertCheckIn(entity) }
 

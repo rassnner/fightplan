@@ -11,7 +11,6 @@ class ScheduleTest {
     fun agenda() {
         val wedNoon = LocalDateTime.of(2026, 11, 25, 12, 0) // Mittwoch
         assertEquals(LocalDateTime.of(2026, 11, 25, 18, 0), Agenda.nextSession(plan, wedNoon)!!.at)
-        assertEquals(LocalDateTime.of(2026, 11, 25, 15, 45), Agenda.nextMeal(plan, wedNoon)!!.at)
         // Mittwochabend nach dem Training -> Donnerstag 06:35 Sprints
         val wedNight = LocalDateTime.of(2026, 11, 25, 21, 0)
         assertEquals(LocalDateTime.of(2026, 11, 26, 6, 35), Agenda.nextSession(plan, wedNight)!!.at)
@@ -23,7 +22,9 @@ class ScheduleTest {
     @Test
     fun widgetUpdates() {
         val wedNoon = LocalDateTime.of(2026, 11, 25, 12, 0)
-        assertEquals(LocalDateTime.of(2026, 11, 25, 15, 45), Agenda.nextWidgetUpdate(plan, wedNoon))
+        assertEquals(LocalDateTime.of(2026, 11, 25, 18, 0), Agenda.nextWidgetUpdate(plan, wedNoon))
+        val wedTraining = LocalDateTime.of(2026, 11, 25, 18, 30)
+        assertEquals(LocalDateTime.of(2026, 11, 25, 19, 30), Agenda.nextWidgetUpdate(plan, wedTraining))
         val wedLate = LocalDateTime.of(2026, 11, 25, 20, 30)
         assertEquals(LocalDateTime.of(2026, 11, 26, 0, 5), Agenda.nextWidgetUpdate(plan, wedLate))
     }
