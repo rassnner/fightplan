@@ -25,7 +25,7 @@ import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowLooper
 import java.io.File
 
-/** Rendert die Übungsliste von Full Body 2 als Bild (Sichtprüfung). */
+/** Rendert die Übungsliste von Tag A als Bild (Sichtprüfung). */
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [34], qualifiers = "w411dp-h1400dp-xxhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -46,6 +46,6 @@ class SessionScreenshotTest {
         ShadowLooper.idleMainLooper()
         val bmp = activity.window.decorView.rootView.drawToBitmap()
         File("build/screenshots").mkdirs()
-        File("build/screenshots/6-full-body-2.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        File("build/screenshots/6-tag-a.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 }

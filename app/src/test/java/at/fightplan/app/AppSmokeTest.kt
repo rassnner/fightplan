@@ -34,7 +34,7 @@ class AppSmokeTest {
         compose.onNodeWithText("Woche").performClick()
         compose.onNodeWithText("Wochenplan").assertExists()
         // Krafteinheit antippen -> Übungsdialog
-        compose.onAllNodesWithText("Kraft: Full Body 2")[0].performClick()
+        compose.onAllNodesWithText("Kraft: Tag A")[0].performClick()
         compose.onNodeWithText("Schließen").performClick()
         compose.onAllNodesWithText("Gewicht")[0].performClick()
         compose.onNodeWithText("Verlauf").assertExists()

@@ -62,6 +62,9 @@ private fun ExerciseRow(n: Int, e: Exercise) {
         }
         Column(Modifier.width(104.dp).padding(start = 8.dp)) {
             Text(e.sets, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+            e.rest?.let {
+                Text("Pause $it", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             if (e.dp) Text("DP", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
         }
     }

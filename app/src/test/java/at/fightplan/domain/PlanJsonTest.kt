@@ -32,20 +32,28 @@ class PlanJsonTest {
     }
 
     @Test
-    fun strengthDaysSwapped() {
-        val mo = plan.day(DayOfWeek.MONDAY).sessions.first()
-        assertEquals("Kraft: Full Body 2", mo.title)
-        assertEquals("06:50", mo.start)
-        assertEquals(9, mo.exercises.size)
-        assertEquals("Kreuzheben (Conventional oder Trap Bar)", mo.exercises[4].name)
-        assertEquals("1×5", mo.exercises[4].sets)
-        assertTrue(mo.exercises[4].dp)
-        assertFalse(mo.exercises[0].dp)
+    fun strengthDaysAandB() {
+        val a = plan.day(DayOfWeek.MONDAY).sessions.first { it.id == "mo-kraft" }
+        assertEquals("Kraft: Tag A", a.title)
+        assertEquals("06:50", a.start)
+        assertEquals("07:35", a.end)
+        assertEquals(8, a.exercises.size)
+        assertEquals("Front Squat oder Back Squat", a.exercises[5].name)
+        assertEquals("3×4", a.exercises[5].sets)
+        assertEquals("3 min", a.exercises[5].rest)
 
-        val doKraft = plan.day(DayOfWeek.THURSDAY).sessions.first { it.id == "do-kraft" }
-        assertEquals("Kraft: Full Body 1", doKraft.title)
-        assertEquals(9, doKraft.exercises.size)
-        assertEquals("Pendlay Rows", doKraft.exercises[5].name)
+        val b = plan.day(DayOfWeek.THURSDAY).sessions.first { it.id == "do-kraft" }
+        assertEquals("Kraft: Tag B", b.title)
+        assertEquals("15:30", b.start)
+        assertEquals("16:15", b.end)
+        assertEquals(8, b.exercises.size)
+        assertEquals("Trap-Bar Deadlift", b.exercises[3].name)
+        assertEquals("4×4–5", b.exercises[4].sets)
+        assertEquals("2,5–3 min", b.exercises[4].rest)
+        // Jede Übung hat Sätze, Pause und Hinweis
+        (a.exercises + b.exercises).forEach {
+            assertTrue(it.name, it.sets.isNotBlank() && it.rest != null && it.note != null)
+        }
     }
 
     @Test

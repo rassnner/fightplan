@@ -43,65 +43,60 @@
         {
           "id": "mo-kraft",
           "start": "06:50",
-          "end": "07:50",
-          "title": "Kraft: Full Body 2",
+          "end": "07:35",
+          "title": "Kraft: Tag A",
           "note": "Dusche bis 08:10",
-          "content": "Schwere Kniebeugen, Kreuzheben, Schrägbank, Klimmzüge",
+          "content": "Explosiv, Kurzhantel-Bankdrücken, Rudern, Kniebeugen, Split Squats",
           "exercises": [
             {
-              "name": "Knee Prehab Band-Zirkel (Side Steps, Knee Extensions, Ausfallschritte)",
-              "sets": "2 Runden × 15–20",
-              "note": "Zirkel ohne lange Pause"
+              "name": "Cable Facepulls",
+              "sets": "2×15",
+              "rest": "45 s",
+              "note": "Locker zum Aufwärmen"
             },
             {
               "name": "Box Jumps",
-              "sets": "3×5",
-              "note": "Max Effort, Box schrittweise erhöhen"
+              "sets": "3×3",
+              "rest": "2 min",
+              "note": "Maximal hoch, weich landen, einzeln absetzen"
             },
             {
-              "name": "Back Squat oder SSB Squat",
-              "sets": "3×5–7",
-              "note": "Primäre Beinübung",
-              "dp": true
+              "name": "Medball-Rotationswürfe gegen Wand",
+              "sets": "3×4 / Seite",
+              "rest": "90 s",
+              "note": "Maximale Hüft-Explosivität"
             },
             {
-              "name": "Schrägbankdrücken (Langhantel oder Kurzhantel)",
-              "sets": "2×5–7",
-              "note": "Oberkörper Push",
-              "dp": true
+              "name": "Kurzhantel-Bankdrücken (neutraler Griff)",
+              "sets": "3×4–5",
+              "rest": "2,5–3 min",
+              "note": "RIR 2, kontrolliert runter, explosiv hoch"
             },
             {
-              "name": "Kreuzheben (Conventional oder Trap Bar)",
-              "sets": "1×5",
-              "note": "Nur 1 schwerer Top-Satz",
-              "dp": true
+              "name": "Brustgestütztes Rudern (oder Kabelrudern)",
+              "sets": "3×6–8",
+              "rest": "2 min",
+              "note": "RIR 2, sauber aus dem oberen Rücken"
             },
             {
-              "name": "Klimmzüge (fester Griff nach Wahl)",
-              "sets": "2×5–7",
-              "note": "Vertikaler Zug",
-              "dp": true
+              "name": "Front Squat oder Back Squat",
+              "sets": "3×4",
+              "rest": "3 min",
+              "note": "RIR 2, Max Intent"
             },
             {
-              "name": "Schulterdrücken (Maschine oder Kurzhantel)",
-              "sets": "2×8–10",
-              "note": "Vertikaler Push",
-              "dp": true
+              "name": "Bulgarian Split Squat",
+              "sets": "2×6 / Seite",
+              "rest": "90 s",
+              "note": "RIR 2, Knie stabil"
             },
             {
-              "name": "Superset: Leg Extensions / Leg Curls",
-              "sets": "2×8–10",
-              "note": "Zügig im Wechsel",
-              "dp": true
-            },
-            {
-              "name": "Superset: Leg Raises / Farmer Carries",
-              "sets": "2×8–10 / 2×1 min",
-              "note": "Carries jeweils 1 min halten",
-              "dp": true
+              "name": "Finisher-Zirkel: Ab-Wheel + Copenhagen Plank + 4-Wege-Nacken-Isometrie",
+              "sets": "2 Runden (10 Wdh. / 25 s / 15 s je Richtung)",
+              "rest": "60 s",
+              "note": "Zügig im Wechsel"
             }
-          ],
-          "footer": "Optional: 2 Sätze Nacken-Isometrie (15–20 s gegen Widerstand halten, alle 4 Richtungen)."
+          ]
         },
         {
           "id": "mo-mt",
@@ -195,64 +190,59 @@
         {
           "id": "do-kraft",
           "start": "15:30",
-          "end": "16:30",
-          "title": "Kraft: Full Body 1",
-          "content": "Explosiv, Bankdrücken, Squat-Maschine, Pendlay Rows, Core",
+          "end": "16:15",
+          "title": "Kraft: Tag B",
+          "content": "Explosiv, Trap-Bar Deadlift, Klimmzüge, Landmine Press, Back Extensions",
           "exercises": [
             {
-              "name": "Cable Facepulls (Schulter-Prehab)",
-              "sets": "2–3×15–20",
-              "note": "Kontrolliert, leicht"
+              "name": "Band Pull-Aparts / Schulter-Außenrotation",
+              "sets": "2×15",
+              "rest": "45 s",
+              "note": "Locker zum Aufwärmen"
             },
             {
               "name": "Pogo Jumps",
-              "sets": "3×15",
-              "note": "Kurzer Bodenkontakt, höher springen"
+              "sets": "3×8",
+              "rest": "90 s",
+              "note": "Maximal kurzer, federnder Bodenkontakt"
             },
             {
-              "name": "Push Press, Power Cleans oder Medizinball Slams",
-              "sets": "3×3",
-              "note": "Schweres Gewicht maximal explosiv",
-              "dp": true
+              "name": "Medball Slams (oder Push Press)",
+              "sets": "3×4 (bzw. 3×3)",
+              "rest": "2 min",
+              "note": "Volle Explosivität"
             },
             {
-              "name": "Bankdrücken oder Weighted Push-ups",
-              "sets": "2×5–7",
-              "note": "Horizontaler Push",
-              "dp": true
+              "name": "Trap-Bar Deadlift",
+              "sets": "3×4",
+              "rest": "3 min",
+              "note": "RIR 2, explosiv vom Boden"
             },
             {
-              "name": "Belt Squat oder Hack Squat",
-              "sets": "2×5–7",
-              "note": "Entlastet den unteren Rücken",
-              "dp": true
+              "name": "Weighted Klimmzüge (neutraler Griff)",
+              "sets": "4×4–5",
+              "rest": "2,5–3 min",
+              "note": "RIR 2, Brust zur Stange"
             },
             {
-              "name": "Pendlay Rows",
-              "sets": "2×5–7",
-              "note": "Horizontaler Zug",
-              "dp": true
+              "name": "Half-Kneeling Landmine Press",
+              "sets": "3×5–6 / Arm",
+              "rest": "2 min",
+              "note": "RIR 2, Bauch fest, explosiv drücken"
             },
             {
-              "name": "Back Extensions oder Dumbbell RDLs",
-              "sets": "2×8–10",
-              "note": "Hintere Oberschenkel / Rückenstrecker",
-              "dp": true
+              "name": "Back Extensions (einbeinig oder beidbeinig)",
+              "sets": "2×6–8 / Bein (oder 2×8–10)",
+              "rest": "90 s",
+              "note": "RIR 2, Fokus auf Po & Hamstrings, kein Hohlkreuz"
             },
             {
-              "name": "Superset: Bicep Curl / Tricep Extension",
-              "sets": "2×8–10",
-              "note": "Zügig im Wechsel",
-              "dp": true
-            },
-            {
-              "name": "Superset: Cable Rotations / Plate Flips",
-              "sets": "2×8–10",
-              "note": "Rotation & Griffkraft",
-              "dp": true
+              "name": "Finisher-Zirkel: Hanging Leg Raises + Heavy Farmer Carries + 4-Wege-Nacken-Isometrie",
+              "sets": "2 Runden (8–10 Wdh. / 25–30 s / 15 s je Richtung)",
+              "rest": "60–90 s",
+              "note": "Schwer greifen, aufrecht laufen"
             }
-          ],
-          "footer": "Optional: 2 Sätze Nacken-Isometrie (15–20 s gegen Widerstand halten, alle 4 Richtungen)."
+          ]
         }
       ]
     },

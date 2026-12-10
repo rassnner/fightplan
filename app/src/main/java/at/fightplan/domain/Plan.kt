@@ -122,6 +122,8 @@ data class Exercise(
     val name: String,
     val sets: String,
     val note: String? = null,
+    /** Satzpause, z. B. "2 min". */
+    val rest: String? = null,
     /** Double Progression. */
     val dp: Boolean = false,
 )
